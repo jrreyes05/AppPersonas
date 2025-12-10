@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPersonas.EditarPersonaPage"
+             Title="Editar Persona">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Foto -->
+            <Frame Padding="0" CornerRadius="75" WidthRequest="150" HeightRequest="150" HorizontalOptions="Center" BorderColor="Gray">
+                <Image x:Name="FotoImage" Aspect="AspectFill" BackgroundColor="#E0E0E0"/>
+            </Frame>
+
+            <Button Text="📷 Cambiar Foto" 
+                    Clicked="OnCambiarFotoClicked" 
+                    BackgroundColor="#6200EE" 
+                    TextColor="White"
+                    CornerRadius="10"/>
+
+            <!-- Campos de texto -->
+            <Frame Padding="0" BorderColor="#E0E0E0" CornerRadius="10">
+                <VerticalStackLayout Spacing="0">
+                    <Entry x:Name="NombresEntry" 
+                           Placeholder="Nombres *" 
+                           PlaceholderColor="Gray"
+                           Margin="10,5"/>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+
+                    <Entry x:Name="ApellidosEntry" 
+                           Placeholder="Apellidos *" 
+                           PlaceholderColor="Gray"
+                           Margin="10,5"/>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+
+                    <Entry x:Name="DireccionEntry" 
+                           Placeholder="Dirección" 
+                           PlaceholderColor="Gray"
+                           Margin="10,5"/>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+
+                    <Entry x:Name="TelefonoEntry" 
+                           Placeholder="Teléfono" 
+                           Keyboard="Telephone"
+                           PlaceholderColor="Gray"
+                           Margin="10,5"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Sección de Audio -->
+            <Frame BorderColor="#6200EE" Padding="15" CornerRadius="10" BackgroundColor="#F5F5F5">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🎤 Grabación de Audio" 
+                           FontAttributes="Bold" 
+                           FontSize="16"
+                           HorizontalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                x:Name="BtnGrabar" 
+                                Text="⏺ Grabar" 
+                                Clicked="OnGrabarClicked" 
+                                BackgroundColor="#03DAC6" 
+                                TextColor="White"
+                                CornerRadius="10"/>
+
+                        <Button Grid.Column="1"
+                                x:Name="BtnDetener" 
+                                Text="⏹ Detener" 
+                                Clicked="OnDetenerClicked" 
+                                IsEnabled="False" 
+                                BackgroundColor="#CF6679" 
+                                TextColor="White"
+                                CornerRadius="10"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                x:Name="BtnReproducir" 
+                                Text="▶️ Reproducir" 
+                                Clicked="OnReproducirClicked" 
+                                IsEnabled="False" 
+                                BackgroundColor="#018786" 
+                                TextColor="White"
+                                CornerRadius="10"/>
+
+                        <Button Grid.Column="1"
+                                x:Name="BtnEliminarAudio" 
+                                Text="🗑️ Eliminar" 
+                                Clicked="OnEliminarAudioClicked" 
+                                IsEnabled="False" 
+                                BackgroundColor="#B00020" 
+                                TextColor="White"
+                                CornerRadius="10"/>
+                    </Grid>
+
+                    <Label x:Name="EstadoAudioLabel" 
+                           Text="Sin audio" 
+                           FontSize="14" 
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           FontAttributes="Italic"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botones de acción -->
+            <Button Text="💾 GUARDAR" 
+                    Clicked="OnGuardarClicked" 
+                    BackgroundColor="#6200EE" 
+                    TextColor="White" 
+                    FontSize="18" 
+                    HeightRequest="55"
+                    CornerRadius="10"
+                    FontAttributes="Bold"/>
+
+            <Button x:Name="BtnActualizar"
+                    Text="🔄 ACTUALIZAR" 
+                    Clicked="OnActualizarClicked" 
+                    BackgroundColor="#03DAC6" 
+                    TextColor="White" 
+                    FontSize="18" 
+                    HeightRequest="55"
+                    CornerRadius="10"
+                    FontAttributes="Bold"
+                    IsVisible="False"/>
+
+            <Button x:Name="BtnEliminar"
+                    Text="🗑️ ELIMINAR PERFIL" 
+                    Clicked="OnEliminarPerfilClicked" 
+                    BackgroundColor="#CF6679" 
+                    TextColor="White" 
+                    FontSize="16" 
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    IsVisible="False"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

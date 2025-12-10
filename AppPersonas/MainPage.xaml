@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPersonas.MainPage"
+             Title="Lista de Personas">
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <!-- Botón Agregar -->
+        <Button Grid.Row="0" 
+                Text="➕ Agregar Persona" 
+                Clicked="OnAgregarClicked"
+                BackgroundColor="#6200EE"
+                TextColor="White"
+                Margin="0,0,0,10"/>
+
+        <!-- Lista de Personas -->
+        <CollectionView Grid.Row="1" x:Name="PersonasCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" CornerRadius="10" BackgroundColor="#F5F5F5">
+                        <Grid ColumnDefinitions="60,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                            <!-- Foto -->
+                            <Image Grid.Column="0" Grid.RowSpan="4"
+                                   Source="{Binding FotoImageSource}"
+                                   Aspect="AspectFill"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   Margin="0,0,10,0">
+                                <Image.Clip>
+                                    <RoundRectangleGeometry CornerRadius="30" Rect="0,0,60,60"/>
+                                </Image.Clip>
+                            </Image>
+
+                            <!-- Datos -->
+                            <Label Grid.Column="1" Grid.Row="0"
+                                   Text="{Binding nombres}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+
+                            <Label Grid.Column="1" Grid.Row="1"
+                                   Text="{Binding apellidos}"
+                                   FontSize="16"/>
+
+                            <Label Grid.Column="1" Grid.Row="2"
+                                   Text="{Binding telefono}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            <!-- Botones -->
+                            <HorizontalStackLayout Grid.Column="2" Grid.RowSpan="4" 
+                                                   VerticalOptions="Center" 
+                                                   Spacing="5">
+
+                                <Button Text="✏️" 
+                                        Clicked="OnEditarClicked"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#03DAC6"
+                                        TextColor="White"
+                                        WidthRequest="40"
+                                        HeightRequest="40"/>
+
+                                <Button Text="🗑️" 
+                                        Clicked="OnEliminarClicked"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#CF6679"
+                                        TextColor="White"
+                                        WidthRequest="40"
+                                        HeightRequest="40"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
