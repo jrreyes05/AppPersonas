@@ -8,9 +8,11 @@
         <VerticalStackLayout Padding="20" Spacing="15">
 
             <!-- Foto -->
+            
             <Frame Padding="0" CornerRadius="75" WidthRequest="150" HeightRequest="150" HorizontalOptions="Center" BorderColor="Gray">
                 <Image x:Name="FotoImage" Aspect="AspectFill" BackgroundColor="#E0E0E0"/>
             </Frame>
+          
 
             <Button Text="📷 Cambiar Foto" 
                     Clicked="OnCambiarFotoClicked" 
@@ -20,33 +22,74 @@
 
             <!-- Campos de texto -->
             <Frame Padding="0" BorderColor="#E0E0E0" CornerRadius="10">
-                <VerticalStackLayout Spacing="0">
-                    <Entry x:Name="NombresEntry" 
-                           Placeholder="Nombres *" 
-                           PlaceholderColor="Gray"
-                           Margin="10,5"/>
+                <!-- Campos de texto con etiquetas -->
+                <VerticalStackLayout Spacing="15">
 
-                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+                    <!-- Nombres -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Nombres *" 
+               FontSize="14" 
+               FontAttributes="Bold"
+               TextColor="#6200EE"
+               Margin="5,0"/>
+                        <Frame Padding="0" BorderColor="#E0E0E0" CornerRadius="10" BackgroundColor="White">
+                            <Entry x:Name="NombresEntry" 
+                   Placeholder="Ingresa el nombre" 
+                   PlaceholderColor="Gray"
+                   TextColor="Black"
+                   Margin="15,10"/>
+                        </Frame>
+                    </VerticalStackLayout>
 
-                    <Entry x:Name="ApellidosEntry" 
-                           Placeholder="Apellidos *" 
-                           PlaceholderColor="Gray"
-                           Margin="10,5"/>
+                    <!-- Apellidos -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Apellidos *" 
+               FontSize="14" 
+               FontAttributes="Bold"
+               TextColor="#6200EE"
+               Margin="5,0"/>
+                        <Frame Padding="0" BorderColor="#E0E0E0" CornerRadius="10" BackgroundColor="White">
+                            <Entry x:Name="ApellidosEntry" 
+                   Placeholder="Ingresa el apellido" 
+                   PlaceholderColor="Gray"
+                   TextColor="Black"
+                   Margin="15,10"/>
+                        </Frame>
+                    </VerticalStackLayout>
 
-                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
+                    <!-- Dirección -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="📍 Dirección" 
+               FontSize="14" 
+               FontAttributes="Bold"
+               TextColor="#555"
+               Margin="5,0"/>
+                        <Frame Padding="0" BorderColor="#E0E0E0" CornerRadius="10" BackgroundColor="White">
+                            <Entry x:Name="DireccionEntry" 
+                   Placeholder="Ingresa la dirección (opcional)" 
+                   PlaceholderColor="Gray"
+                   TextColor="Black"
+                   Margin="15,10"/>
+                        </Frame>
+                    </VerticalStackLayout>
 
-                    <Entry x:Name="DireccionEntry" 
-                           Placeholder="Dirección" 
-                           PlaceholderColor="Gray"
-                           Margin="10,5"/>
+                    <!-- Teléfono -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="📞 Teléfono" 
+               FontSize="14" 
+               FontAttributes="Bold"
+               TextColor="#555"
+               Margin="5,0"/>
+                        <Frame Padding="0" BorderColor="#E0E0E0" CornerRadius="10" BackgroundColor="White">
+                            <Entry x:Name="TelefonoEntry" 
+                   Placeholder="Ingresa el teléfono (opcional)" 
+                   Keyboard="Telephone"
+                   PlaceholderColor="Gray"
+                   TextColor="Black"
+                   Margin="15,10"/>
+                        </Frame>
+                    </VerticalStackLayout>
 
-                    <BoxView HeightRequest="1" BackgroundColor="#E0E0E0"/>
-
-                    <Entry x:Name="TelefonoEntry" 
-                           Placeholder="Teléfono" 
-                           Keyboard="Telephone"
-                           PlaceholderColor="Gray"
-                           Margin="10,5"/>
                 </VerticalStackLayout>
             </Frame>
 

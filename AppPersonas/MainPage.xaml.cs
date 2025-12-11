@@ -11,6 +11,9 @@ namespace AppPersonas
         {
             InitializeComponent();
             _apiService = new ApiService();
+            base.OnAppearing();
+            CargarPersonas();
+
         }
 
         protected override void OnAppearing()

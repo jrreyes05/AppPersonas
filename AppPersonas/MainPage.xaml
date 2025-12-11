@@ -18,57 +18,98 @@
         <CollectionView Grid.Row="1" x:Name="PersonasCollection">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame Margin="5" Padding="10" CornerRadius="10" BackgroundColor="#F5F5F5">
-                        <Grid ColumnDefinitions="60,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <Frame Margin="8" 
+               Padding="15" 
+               CornerRadius="15" 
+               BackgroundColor="White"
+               BorderColor="#E0E0E0"
+               HasShadow="True">
+                        <Grid ColumnDefinitions="80,*,Auto" 
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="15">
 
                             <!-- Foto -->
-                            <Image Grid.Column="0" Grid.RowSpan="4"
-                                   Source="{Binding FotoImageSource}"
-                                   Aspect="AspectFill"
-                                   WidthRequest="60"
-                                   HeightRequest="60"
-                                   Margin="0,0,10,0">
-                                <Image.Clip>
-                                    <RoundRectangleGeometry CornerRadius="30" Rect="0,0,60,60"/>
-                                </Image.Clip>
-                            </Image>
+                            <Frame Grid.Column="0" Grid.RowSpan="4"
+                       Padding="2"
+                       CornerRadius="40"
+                       WidthRequest="80"
+                       HeightRequest="80"
+                       Margin="0"
+                       BorderColor="#6200EE"
+                       HasShadow="True"
+                       BackgroundColor="#6200EE">
+                                <Image Source="{Binding FotoImageSource}"
+                           Aspect="AspectFill"
+                           BackgroundColor="#E0E0E0">
+                                    <Image.Clip>
+                                        <RoundRectangleGeometry CornerRadius="38" Rect="0,0,76,76"/>
+                                    </Image.Clip>
+                                </Image>
+                            </Frame>
 
                             <!-- Datos -->
                             <Label Grid.Column="1" Grid.Row="0"
-                                   Text="{Binding nombres}"
-                                   FontSize="18"
-                                   FontAttributes="Bold"/>
+                       Text="{Binding Persona.nombres}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#1A1A1A"
+                       LineBreakMode="TailTruncation"/>
 
                             <Label Grid.Column="1" Grid.Row="1"
-                                   Text="{Binding apellidos}"
-                                   FontSize="16"/>
+                       Text="{Binding Persona.apellidos}"
+                       FontSize="18"
+                       TextColor="#333333"
+                       LineBreakMode="TailTruncation"
+                       Margin="0,2,0,0"/>
 
-                            <Label Grid.Column="1" Grid.Row="2"
-                                   Text="{Binding telefono}"
-                                   FontSize="14"
-                                   TextColor="Gray"/>
+                            <HorizontalStackLayout Grid.Column="1" Grid.Row="2" Spacing="5" Margin="0,5,0,0">
+                                <Label Text="📞"
+                           FontSize="14"
+                           VerticalOptions="Center"/>
+                                <Label Text="{Binding Persona.telefono}"
+                           FontSize="15"
+                           TextColor="#555555"
+                           VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="1" Grid.Row="3" Spacing="5" Margin="0,3,0,0">
+                                <Label Text="📍"
+                           FontSize="14"
+                           VerticalOptions="Center"/>
+                                <Label Text="{Binding Persona.direccion}"
+                           FontSize="14"
+                           TextColor="#666666"
+                           LineBreakMode="TailTruncation"
+                           VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
 
                             <!-- Botones -->
-                            <HorizontalStackLayout Grid.Column="2" Grid.RowSpan="4" 
-                                                   VerticalOptions="Center" 
-                                                   Spacing="5">
+                            <VerticalStackLayout Grid.Column="2" Grid.RowSpan="4" 
+                                     VerticalOptions="Center" 
+                                     Spacing="10">
 
                                 <Button Text="✏️" 
-                                        Clicked="OnEditarClicked"
-                                        CommandParameter="{Binding .}"
-                                        BackgroundColor="#03DAC6"
-                                        TextColor="White"
-                                        WidthRequest="40"
-                                        HeightRequest="40"/>
+                            Clicked="OnEditarClicked"
+                            CommandParameter="{Binding .}"
+                            BackgroundColor="#03DAC6"
+                            TextColor="White"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            CornerRadius="12"
+                            FontSize="22"
+                            Padding="0"/>
 
                                 <Button Text="🗑️" 
-                                        Clicked="OnEliminarClicked"
-                                        CommandParameter="{Binding .}"
-                                        BackgroundColor="#CF6679"
-                                        TextColor="White"
-                                        WidthRequest="40"
-                                        HeightRequest="40"/>
-                            </HorizontalStackLayout>
+                            Clicked="OnEliminarClicked"
+                            CommandParameter="{Binding .}"
+                            BackgroundColor="#CF6679"
+                            TextColor="White"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            CornerRadius="12"
+                            FontSize="22"
+                            Padding="0"/>
+                            </VerticalStackLayout>
                         </Grid>
                     </Frame>
                 </DataTemplate>
